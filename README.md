@@ -52,7 +52,7 @@ MySpring_MySQL/
 │   │   │   │   └── SpringbootquickstartApplication.java
 │   │   │   └── resources/
 │   │   │       └── application.properties
-│   │   └── test/                         # Test classes
+│   │   └── test/                        # Test classes
 │   └── pom.xml                          # Maven configuration
 └── logs/                                # Application logs
 ```
