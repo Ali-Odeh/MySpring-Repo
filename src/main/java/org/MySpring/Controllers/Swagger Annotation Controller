@@ -1,0 +1,160 @@
+package org.javadev.springbootquickstart.Controllers;
+
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import Entities.org.MySpring.Topic;
+import Services.org.MySpring.TopicService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@Tag(name = "Topic API", description = "API for managing topics")
+public class TopicController {
+
+    @Autowired
+    private TopicService topicService;
+
+    @Operation(summary = "Get all topics", description = "Retrieve a list of all topics")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved topics"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping("/topics")
+    public List<Topic> getAllTopics() {
+        return topicService.getAllTopics();
+    }
+
+    @Operation(summary = "Get topic by ID", description = "Retrieve a topic by its ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Topic found"),
+            @ApiResponse(responseCode = "404", description = "Topic not found"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping("/topics/{id}")
+    public Topic getTopic(@Parameter(description = "ID of the topic") @PathVariable String id) {
+        return topicService.getTopic(id);
+    }
+
+    @Operation(summary = "Add a new topic", description = "Create a new topic")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Topic created successfully"),
+            @ApiResponse(responseCode = "409", description = "Topic with ID already exists"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.POST, value = "/topics")
+    public void addTopic(@Parameter(description = "Topic details") @RequestBody Topic topic) {
+        topicService.addTopic(topic);
+    }
+
+    @Operation(summary = "Update a topic", description = "Update an existing topic by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Topic updated successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.PUT, value = "/topics/{id}")
+    public void updateTopic(@Parameter(description = "ID of the topic") @PathVariable String id,
+                            @Parameter(description = "Updated topic details") @RequestBody Topic topic) {
+        topicService.updateTopic(id, topic);
+    }
+
+    @Operation(summary = "Delete a topic", description = "Delete a topic by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Topic deleted successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.DELETE, value = "/topics/{id}")
+    public void deleteTopic(@Parameter(description = "ID of the topic") @PathVariable String id) {
+        topicService.deleteTopic(id);
+    }
+}
+
+
+____________________________________________________________
+
+
+package org.javadev.springbootquickstart.Controllers;
+
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import Entities.org.MySpring.Course;
+import Services.org.MySpring.CourseService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@Tag(name = "Course API", description = "API for managing courses under a topic")
+public class CourseController {
+
+    @Autowired
+    private CourseService courseService;
+
+    @Operation(summary = "Get all courses for a topic", description = "Retrieve all courses for a specific topic by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved courses"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping("/topics/{topicId}/courses")
+    public List<Course> getAllCourses(@Parameter(description = "ID of the topic") @PathVariable String topicId) {
+        return courseService.getAllCourses(topicId);
+    }
+
+    @Operation(summary = "Get course by ID", description = "Retrieve a course by its ID under a topic")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Course found"),
+            @ApiResponse(responseCode = "404", description = "Course not found"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping("/topics/{topicId}/courses/{id}")
+    public Course getCourse(@Parameter(description = "ID of the topic") @PathVariable String topicId,
+                            @Parameter(description = "ID of the course") @PathVariable String id) {
+        return courseService.getCourse(id);
+    }
+
+    @Operation(summary = "Add a new course", description = "Create a new course under a topic")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Course created successfully"),
+            @ApiResponse(responseCode = "409", description = "Course with ID already exists"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.POST, value = "/topics/{topicId}/courses")
+    public void addCourse(@Parameter(description = "ID of the topic") @PathVariable String topicId,
+                          @Parameter(description = "Course details") @RequestBody Course course) {
+        courseService.addCourse(course);
+    }
+
+    @Operation(summary = "Update a course", description = "Update an existing course by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Course updated successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.PUT, value = "/topics/{topicId}/courses/{id}")
+    public void updateCourse(@Parameter(description = "ID of the topic") @PathVariable String topicId,
+                             @Parameter(description = "ID of the course") @PathVariable String id,
+                             @Parameter(description = "Updated course details") @RequestBody Course course) {
+        courseService.updateCourse(course);
+    }
+
+    @Operation(summary = "Delete a course", description = "Delete a course by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Course deleted successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    @RequestMapping(method = RequestMethod.DELETE, value = "/topics/{topicId}/courses/{id}")
+    public void deleteCourse(@Parameter(description = "ID of the topic") @PathVariable String topicId,
+                             @Parameter(description = "ID of the course") @PathVariable String id) {
+        courseService.deleteCourse(id);
+    }
+}
+
