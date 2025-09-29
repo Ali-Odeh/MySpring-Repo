@@ -68,7 +68,7 @@ MySpring_MySQL/
 
 ### 1. Clone the Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ali-Odeh/MySpring-Repo.git
 cd MySpring_MySQL
 ```
 
