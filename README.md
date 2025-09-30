@@ -33,7 +33,7 @@ MySpring_MySQL/
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/org/javadev/springbootquickstart/
+│   │   │   ├── java/org/MySpring/
 │   │   │   │   ├── Controllers/          # REST Controllers
 │   │   │   │   │   ├── CourseController.java
 │   │   │   │   │   └── TopicController.java
@@ -49,7 +49,7 @@ MySpring_MySQL/
 │   │   │   │   ├── Services/             # Business Logic
 │   │   │   │   │   ├── CourseService.java
 │   │   │   │   │   └── TopicService.java
-│   │   │   │   └── SpringbootquickstartApplication.java
+│   │   │   │   └── MySpring.java
 │   │   │   └── resources/
 │   │   │       └── application.properties
 │   │   └── test/                        # Test classes
