@@ -36,6 +36,8 @@ public class TopicController {
 
   @RequestMapping(method = RequestMethod.PUT, value = "/topics/{id}")
   public void updateTopic(@Valid @RequestBody Topic topic, @PathVariable String id) {
+
+    topic.setId(id);  // Ensure the topic ID matches the path variable
     topicService.updateTopic(id, topic);
   }
 

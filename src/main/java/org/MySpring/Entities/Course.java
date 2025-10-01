@@ -54,4 +54,8 @@ public class Course {
   public void setTopic(Topic topic) {
     this.topic = topic;
   }
+
+  public Topic getTopic() {
+    return topic;
+  }
 }

@@ -2,7 +2,7 @@ package org.MySpring.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Id;
+import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -22,6 +22,9 @@ public class Topic {
   private String name;
 
   private String description;
+
+  @Version
+  private Long version;
 
   public Topic(){
 
@@ -57,4 +60,13 @@ public class Topic {
   public void setDescription(String description) {
     this.description = description;
   }
+
+  public Long getVersion() {
+    return version;
+  }
+
+  public void setVersion(Long version) {
+    this.version = version;
+  }
+
 }

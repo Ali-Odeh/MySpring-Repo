@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,8 +52,14 @@ public class TopicService {
 
   public void updateTopic(String id, Topic topic) {
     logger.info("Updating topic with ID: {}", id);
-    topicRepository.save(topic);
-    logger.info("Topic with ID {} updated successfully", id);
+    try {
+      topicRepository.save(topic);
+      logger.info("Topic with ID {} updated successfully", id);
+    }
+    catch (ObjectOptimisticLockingFailureException e) {
+      logger.error("Optimistic locking failure for topic with ID: {}. Another user may have modified this topic.", id);
+      throw new ObjectOptimisticLockingFailureException("Topic with ID " + id + " has been modified by another user. Please refresh and try again.", e);
+    }
   }
 
   public void deleteTopic(String id) {

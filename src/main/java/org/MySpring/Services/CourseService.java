@@ -1,6 +1,7 @@
 package org.MySpring.Services;
 
 
+import jakarta.transaction.Transactional;
 import org.MySpring.Entities.Course;
 import org.MySpring.Repositories.CourseRepository;
 import org.MySpring.Exceptions.ResourceAlreadyExistsException;
@@ -38,7 +39,7 @@ public class CourseService {
             });
   }
 
-  public void addCourse(Course course) {
+   public void addCourse(Course course) {
     logger.info("Adding course with ID: {}", course.getId());
     if (courseRepository.existsById(course.getId())) {
       logger.error("Course with ID {} already exists", course.getId());
@@ -48,13 +49,15 @@ public class CourseService {
     logger.info("Course with ID {} added successfully", course.getId());
   }
 
-  public void updateCourse(Course course) {
+
+   public void updateCourse(Course course) {
     logger.info("Updating course with ID: {}", course.getId());
     courseRepository.save(course);
     logger.info("Course with ID {} updated successfully", course.getId());
   }
 
-  public void deleteCourse(String id) {
+
+   public void deleteCourse(String id) {
     logger.info("Deleting course with ID: {}", id);
     courseRepository.deleteById(id);
     logger.info("Course with ID {} deleted successfully", id);
